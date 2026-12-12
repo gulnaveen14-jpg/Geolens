@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoLens — Global Country, Culture & Currency Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🌐</span> <span>Geo<span class="brand-accent">Lens</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#countries-section" class="active">Countries</a>
+        <a href="#compare-section">Compare</a>
+        <a href="#converter-widget">Tools</a>
+        <a href="#features-section">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Split Hero Section -->
+  <section class="saas-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">GLOBAL GUIDE · CURRENCY · CULTURE</p>
+        <h1>Explore the World’s Cultures, Landmarks & Currencies.</h1>
+        <p class="hero-sub">
+          One interactive atlas covering 14 countries across 6 continents. Compare local currencies in real time, estimate trip budgets, and explore everyday life around the globe.
+        </p>
+        <div class="hero-actions">
+          <a href="#countries-section" class="btn-primary">Explore 14 Countries</a>
+          <button type="button" id="random-country-btn" class="btn-secondary">🎲 Random Country</button>
+        </div>
+      </div>
+
+      <!-- Floating Interactive Preview Card -->
+      <div class="hero-preview" id="converter-widget">
+        <div class="preview-window">
+          <div class="window-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="window-title">GeoLens — Currency & Budget Tools</span>
+          </div>
+
+          <div class="window-body">
+            <!-- Tool 1: Quick Currency Converter -->
+            <label class="mini-label">Quick Currency Converter</label>
+            <div class="home-converter">
+              <input type="number" id="home-amount" value="100" min="0" aria-label="Amount">
+              <select id="home-from" aria-label="From currency"></select>
+              <span class="arrow">→</span>
+              <select id="home-to" aria-label="To currency"></select>
+            </div>
+            <p id="home-result" class="home-result"></p>
+
+            <div class="preview-divider"></div>
+
+            <!-- Tool 2: Trip Budget Estimator -->
+            <label class="mini-label">Trip Budget Estimator</label>
+            <div class="budget-row">
+              <input type="number" id="trip-days" value="5" min="1" aria-label="Days">
+              <span class="mini-unit">days ×</span>
+              <input type="number" id="daily-budget" value="50" min="0" aria-label="Daily budget in USD">
+              <span class="mini-unit">USD/day</span>
+              <select id="trip-country" aria-label="Destination country"></select>
+            </div>
+            <p id="budget-result" class="budget-result"></p>
+
+            <div class="preview-divider"></div>
+
+            <!-- Quick Country Pills -->
+            <label class="mini-label">Featured Destinations</label>
+            <div class="quick-pills">
+              <a href="country.html?id=pakistan" class="pill"><img class="flag-img flag-xs" src="https://flagcdn.com/w40/pk.png" alt="" onerror="this.style.display='none'"> Pakistan</a>
+              <a href="country.html?id=japan" class="pill"><img class="flag-img flag-xs" src="https://flagcdn.com/w40/jp.png" alt="" onerror="this.style.display='none'"> Japan</a>
+              <a href="country.html?id=turkiye" class="pill"><img class="flag-img flag-xs" src="https://flagcdn.com/w40/tr.png" alt="" onerror="this.style.display='none'"> Türkiye</a>
+              <a href="country.html?id=france" class="pill"><img class="flag-img flag-xs" src="https://flagcdn.com/w40/fr.png" alt="" onerror="this.style.display='none'"> France</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Strip -->
+  <section class="features-strip" id="features-section">
+    <div class="wrap features-grid">
+      <div class="feature-item">
+        <span class="feature-tag">01 · ATLAS</span>
+        <h3>14 Curated Countries</h3>
+        <p>Instant search by country, capital, or national hero with continent filtering.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-tag">02 · CULTURE</span>
+        <h3>Landmarks & Local Insights</h3>
+        <p>Every country profile highlights iconic landmarks, national heritage, and everyday life.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-tag">03 · EXCHANGE & BUDGET</span>
+        <h3>Currency & Trip Estimator</h3>
+        <p>Convert currencies or estimate multi-day trip totals in local money right away.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Country Directory -->
+  <main class="wrap directory-section" id="countries-section">
+    <div class="section-head">
+      <div>
+        <h2>Browse All Countries</h2>
+        <p class="note">Select any country card to explore its cultural guide, landmarks, and currency.</p>
+      </div>
+      <div class="controls">
+        <input type="search" id="search" class="search-input" placeholder="Search country, capital, or hero...">
+        <select id="region-filter" aria-label="Filter by continent">
+          <option value="All">All Regions</option>
+          <option value="Europe">Europe</option>
+          <option value="Asia">Asia</option>
+          <option value="North America">North America</option>
+          <option value="South America">South America</option>
+          <option value="Africa">Africa</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+        <button type="button" id="fav-filter" class="btn-secondary fav-filter">♡ Favorites</button>
+      </div>
+    </div>
+
+    <div id="country-grid" class="grid"></div>
+    <p id="empty" class="note" hidden>No countries match your search.</p>
+  </main>
+
+  <!-- Compare Two Countries -->
+  <section class="wrap compare-section" id="compare-section">
+    <div class="panel">
+      <h2>Compare Two Countries</h2>
+      <p class="note">Pick any two countries to see their facts side by side.</p>
+      <div class="compare-controls">
+        <select id="compare-a" aria-label="First country"></select>
+        <span class="arrow">vs</span>
+        <select id="compare-b" aria-label="Second country"></select>
+      </div>
+      <div class="table-scroll">
+        <table id="compare-table" class="compare-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    GeoLens — Semester 1 ICT Final Project
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

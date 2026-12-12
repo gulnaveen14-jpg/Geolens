@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Country — GeoLens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🌐</span> <span>Geo<span class="brand-accent">Lens</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#countries-section">Countries</a>
+        <a href="index.html#compare-section">Compare</a>
+        <a href="index.html#converter-widget">Tools</a>
+        <a href="index.html#features-section">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap country-main">
+    <a href="index.html" class="back-btn">← Back to All Countries</a>
+
+    <div id="not-found" class="panel" hidden>
+      <h2>Country Not Found</h2>
+      <p class="note">Select a valid country from the home page.</p>
+    </div>
+
+    <div id="country-page">
+
+      <!-- Header with blurred photo background -->
+      <div class="country-hero" id="country-hero">
+        <div class="country-header">
+          <h1><span id="c-flag"></span><span id="c-name"></span></h1>
+          <div class="header-actions">
+            <button type="button" id="c-fav" class="fav-btn fav-big"></button>
+            <span id="c-region" class="badge"></span>
+          </div>
+        </div>
+        <p id="c-about" class="about-text"></p>
+      </div>
+
+      <!-- 5 Separate Fact Cards -->
+      <section class="facts-grid" aria-label="Country Facts">
+        <div class="fact-box">
+          <span class="fact-label">CAPITAL</span>
+          <strong id="c-capital"></strong>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">LANGUAGE</span>
+          <strong id="c-language"></strong>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">CURRENCY</span>
+          <strong id="c-currency"></strong>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">NATIONAL HERO</span>
+          <strong id="c-hero"></strong>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">NATIONAL DAY</span>
+          <strong id="c-national-day"></strong>
+        </div>
+      </section>
+
+      <!-- Famous Places in One Horizontal Line -->
+      <section class="panel">
+        <h2>Famous Places</h2>
+        <ul id="c-places" class="places-list"></ul>
+      </section>
+
+      <!-- Local Life -->
+      <section class="panel">
+        <h2>Local Life</h2>
+        <p id="c-life" class="note"></p>
+      </section>
+
+      <!-- Currency Converter -->
+      <section class="panel">
+        <h2>Currency Converter</h2>
+        <div class="converter-row">
+          <input type="number" id="amount" value="100" min="0" aria-label="Amount">
+          <select id="from-currency" aria-label="From currency"></select>
+          <span class="arrow">→</span>
+          <select id="to-currency" aria-label="To currency"></select>
+        </div>
+        <p id="result" class="converter-result"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    GeoLens — Semester 1 ICT Final Project
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
